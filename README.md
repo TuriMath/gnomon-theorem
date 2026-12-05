@@ -1,27 +1,20 @@
-# <Theorem name>
+# Theorem of the gnomon
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+In a parallelogram ABCD (vertices in that order, non-degenerate) in the Euclidean plane, let P lie on the diagonal AC. The parallel to AD through P meets side CD in G and side AB in H; the parallel to AB through P meets side AD in I and side BC in F. Then the parallelograms HBFP and IPGD have equal area.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Theorem of the gnomon" (section *Theorem*); Halbeisen, Hungerbühler & Läuchli, *Mit harmonischen Verhältnissen zu Kegelschnitten* (2016), pp. 190–191; Euclid, *Elements* I.43.
+**Status:** verified, Tier 3; proof in TuriMath/gnomon-theorem#3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/Gnomon/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+The proof goes through the equivalence with statement B, which is pure algebra. Writing P = A + s·AC, the hypotheses force H = A + s·AB, F = B + s·AD, I = A + s·AD and G = C − s·AB. Both shoelace sums for the two parallelograms then equal 2s(1−s)·det(AB, AD). The geometric input, that the area of a parallelogram's convex hull is |det|, sits in `Equiv.lean` (using `addHaar_parallelepiped` and `parallelepiped_eq_convexHull`). No Mathlib theorem of the gnomon is used.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
-
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +22,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
