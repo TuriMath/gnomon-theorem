@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+aa25eeea9cc90864037df81c1f84161939e335182d90b546ddf0e20448d0247c  Theorems/Gnomon/A.lean
+53ff75f6ea7d07298dc039c39e159165bce6acc07f58bb9693de75e019911bd8  Theorems/Gnomon/B.lean
+5716ae9ea506575e928a8160d702eaa44dc248ff2fb35dfdcaff6601eaeff01f  Theorems/Gnomon/Equiv.lean
