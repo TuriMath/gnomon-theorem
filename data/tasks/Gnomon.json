@@ -1,0 +1,14 @@
+{
+  "slug": "Gnomon",
+  "issue": "TuriMath/gnomon-theorem#1",
+  "tier": 3,
+  "source": "Euclid, Elements I.43; Wikipedia 'Theorem of the gnomon'; Halbeisen-Hungerbuehler-Laeuchli 2016, pp. 190-191",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["MeasureTheory.Measure.addHaar_parallelepiped", "parallelepiped_eq_convexHull", "convexHull_vadd", "OrthonormalBasis.addHaar_eq_volume"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Proof goes through the A<->B equivalence: statement B is pure algebra (parameters s of P on AC force H,F,I,G; both shoelace sums equal 2s(1-s)det). The geometric weight (volume of a parallelogram hull = |det|) sits in Equiv.lean."
+}
