@@ -2,3 +2,4 @@
 import Theorems.Gnomon.A
 import Theorems.Gnomon.B
 import Theorems.Gnomon.Equiv
+import Theorems.Gnomon.Proof
